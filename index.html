@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Kefcom Homes — high-quality interior design equipment: windows, doors, gates and more." />
+  <title>Kefcom Homes — Interior Design Equipment</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand-bg: #1d1c1c;
+      --accent: #ea580c;
+      --text-light: #f9fafb;
+    }
+    html,body{height:100%;}
+    body{
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--brand-bg);
+      color: var(--text-light);
+      -webkit-font-smoothing:antialiased;
+      overflow-x: hidden;
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      filter: brightness(0.5) saturate(0.9);
+    }
+    .hero-content { position: relative; z-index: 5; }
+    .review-track { display:flex; gap:1rem; align-items:center; }
+    .focus-ring:focus { outline: 3px solid rgba(234,88,12,0.28); outline-offset: 3px; }
+    .is-hidden { display:none !important; }
+    .social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      color: white;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    .social-icon:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 8px -1px rgba(0, 0, 0, 0.2);
+    }
+    .social-icon svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    .reveal-animation {
+      opacity: 1; /* Changed from 0 to 1 so content is visible */
+      transform: translateY(0);
+    }
+    @keyframes pulse-cta {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.4);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(234, 88, 12, 0);
+      }
+    }
+    .pulse-animation {
+      animation: pulse-cta 2s infinite;
+    }
+    /* Fixed hero text wrapper */
+    .hero-text-wrapper {
+      display: inline;
+    }
+    .hero-letter {
+      display: inline-block;
+    }
+    /* Ensure counters are visible initially */
+    .counter-item {
+      opacity: 1;
+      visibility: visible;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="relative">
+    <!-- HERO -->
+    <section id="home" class="relative min-h-[75vh] md:min-h-[85vh] overflow-hidden" aria-label="Hero">
+      <img src="kef-2.jpg" alt="Kefcom Homes hero: modern interior" class="hero-img" onerror="this.style.display='none'">
+
+      <nav class="relative z-10 mx-auto max-w-7xl px-6 py-6 lg:px-8" aria-label="Primary navigation">
+        <div class="flex items-center justify-between"> 
+          <a href="#home" class="text-2xl font-bold font-[Montserrat] text-yellow-500">KEFCOM <span class="font-mono text-2xl text-gray-50 italic"> Global </span></a>
+          <div class="hidden md:flex md:items-center md:space-x-6">
+            <a href="#home" class="px-4 py-2 rounded-full hover:bg-yellow-800 text-gray-50 font-[Montserrat]">Home</a>
+            <a href="#about" class="px-4 py-2 rounded-full hover:bg-yellow-800 focus-ring font-[Montserrat]">About Us</a>
+            <a href="#gallery" class="px-4 py-2 rounded-full hover:bg-yellow-800 focus-ring font-[Montserrat]">Gallery</a>
+            <a href="#services" class="px-4 py-2 rounded-full hover:bg-yellow-800 focus-ring font-[Montserrat]">Services</a>
+          </div>
+          <div class="flex items-center gap-3">
+            <a id="contactBtn" href="#" class="hidden md:inline-flex items-center gap-2 px-5 py-2 rounded-full bg-orange-600 text-white font-medium focus-ring" aria-label="Contact via WhatsApp">Contact</a>
+            <button id="mobileToggle" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden p-2 rounded-md border border-gray-200/10 focus-ring" aria-label="Open menu">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-50" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="mobileMenu" class="mt-3 hidden md:hidden" role="menu" aria-label="Mobile menu">
+          <div class="rounded-lg bg-gray-800/40 p-4 space-y-2">
+            <a href="#home" class="block px-3 py-2 rounded-md">Home</a>
+            <a href="#about" class="block px-3 py-2 rounded-md">About</a>
+            <a href="#gallery" class="block px-3 py-2 rounded-md">Gallery</a>
+            <a href="#services" class="block px-3 py-2 rounded-md">Services</a>
+            <a id="mobileContact" href="#" class="block mt-2 px-4 py-2 rounded-md bg-orange-600 text-white text-center">Contact</a>
+          </div>
+        </div>
+      </nav>
+
+      <div aria-hidden="true" class="absolute inset-0 bg-black/55"></div>
+
+      <div class="mx-auto max-w-7xl px-6 py-20 text-start justify-end lg:px-8 hero-content">
+        <div class="max-w-4xl">
+          <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight text-gray-50 font-thin hero-title">
+            Turn Your<br class="hidden sm:block"> <span class="text-5xl lg:text-8xl font-[Montserrat] font-extrabold text-[#f78a0d]">House </span><br> to a <span class="text-6xl lg:text-8xl font-[Montserrat] font-extrabold text-[#0cd106]">Home</span><br>
+            <span class="block text-gray-100/90 text-base md:text-3xl font-semibold font-[Montserrat] mt-2 hero-subtitle">Beauty, Function, and Quality</span>
+          </h1>
+          <div class="mt-8 flex items-center gap-4 hero-buttons">
+            <a id="heroContact" href="#" class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-orange-600 text-white font-semibold shadow-lg focus-ring">Request a Demo</a>
+            <a href="#gallery" class="inline-flex items-center gap-2 px-4 py-3 rounded-full border border-gray-200/10 text-gray-50 focus-ring">View gallery</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEW MARQUEE -->
+    <div class="-mt-8 overflow-hidden rounded-lg bg-gradient-to-r from-gray-800/30 to-gray-900/30">
+      <div id="reviewTrack" class="review-track will-change-transform" aria-hidden="false">
+        <img src="WhatsApp Image 2025-11-30 at 12.36.02 (1).jpeg" alt="Review 1" class="h-24 w-auto rounded-md shadow" onerror="this.style.display='none'">
+        <img src="WhatsApp Image 2025-11-30 at 12.36.02.jpeg" alt="Review 2" class="h-24 w-auto rounded-md shadow" onerror="this.style.display='none'">
+        <img src="WhatsApp Image 2025-11-30 at 12.36.03 (1).jpeg" alt="Review 3" class="h-24 w-auto rounded-md shadow" onerror="this.style.display='none'">
+        <img src="WhatsApp Image 2025-11-30 at 12.36.03 (2).jpeg" alt="Review 4" class="h-24 w-auto rounded-md shadow" onerror="this.style.display='none'">
+        <img src="WhatsApp Image 2025-11-30 at 12.36.03.jpeg" alt="Review 5" class="h-24 w-auto rounded-md shadow" onerror="this.style.display='none'">
+        <img src="WhatsApp Image 2025-11-30 at 12.36.04 (1).jpeg" alt="Review 6" class="h-20 w-auto rounded-md shadow" onerror="this.style.display='none'">
+        <img src="WhatsApp Image 2025-11-30 at 12.36.04.jpeg" alt="Review 7" class="h-20 w-auto rounded-md shadow" onerror="this.style.display='none'">
+        <img src="WhatsApp Image 2025-11-30 at 12.50.01 (1).jpeg" alt="Review 8" class="h-20 w-auto rounded-md shadow" onerror="this.style.display='none'">
+        <img src="WhatsApp Image 2025-11-30 at 12.50.00 (2).jpeg" alt="Review 9" class="h-20 w-auto rounded-md shadow" onerror="this.style.display='none'">
+        <img src="WhatsApp Image 2025-11-30 at 12.50.00.jpeg" alt="Review 10" class="h-20 w-auto rounded-md shadow" onerror="this.style.display='none'">
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about" class="mx-auto max-w-7xl px-6 flex justify-between py-16 lg:px-8" aria-labelledby="about-heading">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div>
+          <div class="mt-6 gap-4">
+            <img src="kef-2.jpg" alt="Company building exterior" class="w-full min-h-200 object-cover rounded-md shadow-md about-image" onerror="this.style.display='none'">
+            <!-- Counters - FIXED: Removed opacity/visibility classes -->
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="rounded-lg bg-gray-800/40 p-6 text-center counter-item">
+                <div class="text-3xl font-extrabold counter" data-target="1250">0</div>
+                <p class="mt-2 text-gray-200/70">Projects Completed</p>
+              </div>
+              <div class="rounded-lg bg-gray-800/40 p-6 text-center counter-item">
+                <div class="text-3xl font-extrabold counter" data-target="350">0</div>
+                <p class="mt-2 text-gray-200/70">Happy Customers</p>
+              </div>
+              <div class="rounded-lg bg-gray-800/40 p-6 text-center counter-item">
+                <div class="text-3xl font-extrabold counter" data-target="12">0</div>
+                <p class="mt-2 text-gray-200/70">Years in Service</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="mt-4 text-gray-200/70 font-mono leading-relaxed text-xl text-white about-text">
+            Founded and led by <span class="text-2xl italic font-extrabold text-[#17e904]"> Okoye Kingsley,</span><br><span class="text-2xl italic font-extrabold text-yellow-400">Kefcom Global</span> is a leading interior and exterior fabrication company based in <span class="text-2xl italic font-extrabold text-yellow-400">Port Harcourt, Nigeria</span>, proudly serving clients across the nation. <br> <br>We <span class="text-2xl italic font-extrabold text-yellow-400">design, manufacture, and install </span> premium architectural products such as <span class="text-2xl italic font-extrabold text-yellow-400"> gates, doors, handrails, wardrobes, elevator systems,</span> and more—crafted with precision and a commitment to excellence.<br><br>
+            Over the years, <span class="text-2xl italic font-extrabold text-yellow-400"> Kefcom Global </span> has become a trusted name for <span class="text-2xl italic font-extrabold text-yellow-400"> homeowners, businesses, real estate developers, and contractors </span> seeking modern designs, exceptional finishing, and reliable service.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="w-full max-w-7xl px-3 py-3 mx-0 lg:text-4xl flex justify-center flex-col items-center" aria-labelledby="gallery-heading">
+      <p class="text-gray-50 max-w-2xl text-3xl md:text-4xl font-[Montserrat] gallery-title">Some Of Our Recent Works</p>
+      <div class="mt-6 flex flex-wrap gap-3 lg:gap-6" role="tablist" aria-label="Gallery filters">
+        <button class="gallery-filter px-4 py-2 rounded-full hover:bg-gray-800/30" data-filter="doors">Doors</button>
+        <button class="gallery-filter px-4 py-2 rounded-full hover:bg-gray-800/30" data-filter="gates">Gates</button>
+        <button class="gallery-filter px-4 py-2 rounded-full hover:bg-gray-800/30" data-filter="rails">Handrails</button>
+        <button class="gallery-filter px-4 py-2 rounded-full hover:bg-gray-800/30" data-filter="elevator">Elevators</button>
+      </div>
+    </section>
+
+    <div id="galleryGrid" class="mt-8 mx-6 grid grid-cols-3 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <figure class="gallery-item rounded-md overflow-hidden" data-category="doors">
+        <img src="WhatsApp Image 2025-11-30 at 12.36.02 (1).jpeg" alt="Door project 1" class="w-full h-65 object-cover" onerror="this.style.display='none'"/>
+      </figure>
+      <figure class="gallery-item rounded-md overflow-hidden" data-category="doors">
+        <img src="WhatsApp Image 2025-11-30 at 12.36.02.jpeg" alt="Door project 2" class="w-full h-65 object-cover" onerror="this.style.display='none'"/>
+      </figure>
+      <figure class="gallery-item rounded-md overflow-hidden" data-category="doors">
+        <img src="WhatsApp Image 2025-11-30 at 12.36.03 (1).jpeg" alt="Door project 3" class="w-full h-65 object-cover" onerror="this.style.display='none'"/>
+      </figure>
+      <figure class="gallery-item rounded-md overflow-hidden" data-category="doors">
+        <img src="WhatsApp Image 2025-11-30 at 12.36.03 (2).jpeg" alt="Door project 4" class="w-full h-65 object-cover" onerror="this.style.display='none'"/>
+      </figure>
+      <figure class="gallery-item rounded-md overflow-hidden" data-category="gates">
+        <img src="WhatsApp Image 2025-11-30 at 12.36.04 (1).jpeg" alt="Gate project 1" class="w-full h-65 object-cover" onerror="this.style.display='none'"/>
+      </figure>
+      <figure class="gallery-item rounded-md overflow-hidden" data-category="gates">
+        <img src="WhatsApp Image 2025-11-30 at 12.36.04 (2).jpeg" alt="Gate project 2" class="w-full h-65 object-cover" onerror="this.style.display='none'"/>
+      </figure>
+      <figure class="gallery-item rounded-md overflow-hidden" data-category="rails">
+        <img src="WhatsApp Image 2025-11-30 at 12.50.01 (2).jpeg" alt="Handrail project 1" class="w-full h-65 object-cover" onerror="this.style.display='none'"/>
+      </figure>
+      <figure class="gallery-item rounded-md overflow-hidden" data-category="rails">
+        <img src="WhatsApp Image 2025-11-30 at 12.50.01 (3).jpeg" alt="Handrail project 2" class="w-full h-65 object-cover" onerror="this.style.display='none'"/>
+      </figure>
+      <figure class="gallery-item rounded-md overflow-hidden" data-category="doors">
+        <img src="WhatsApp Image 2025-11-30 at 12.36.03.jpeg" alt="Door project 5" class="w-full h-65 object-cover" onerror="this.style.display='none'"/>
+      </figure>
+      <figure class="gallery-item rounded-md overflow-hidden" data-category="doors">
+        <img src="WhatsApp Image 2025-11-30 at 12.36.04.jpeg" alt="Door project 6" class="w-full h-65 object-cover" onerror="this.style.display='none'"/>
+      </figure>
+    </div>
+
+    <!-- WHY CHOOSE US -->
+    <section class="max-w-7xl px-10 py-16 lg:px-8 text-center" aria-labelledby="why-heading">
+      <h2 id="why-heading" class="text-2xl lg:text-3xl font-bold text-gray-50 text-center why-title">Why Choose <span class="text-3xl lg:text-4xl font-[Montserrat] text-yellow-500">KEFCOM</span><span class="font-mono text-2xl lg:text-3xl text-[#04e40b] italic"> Global?</span></h2>
+      <div class="mt-4 text-gray-50 font-mono why-content">
+        <p class="text-2xl">At<span class="text-3xl text-yellow-500"> Kefcom Global,</span> we are dedicated to <span class="text-3xl text-yellow-400">transforming your living spaces</span> with our expertise in interior and exterior fabrication.<br><br><span class="text-3xl text-green-500"> Here's why we stand out:</span></p>
+        <ul class="text-3xl space-y-2 my-1 text-gray-50 why-list">
+          <li> ✔  High-quality materials</li>
+          <li>✔  Professional installation</li>
+          <li>✔  After-sales support</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="mx-auto max-w-7xl px-6 lg:px-8" aria-labelledby="services-heading">
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-lg bg-gray-800/40 p-6 service-card">
+          <h3 class="text-xl font-semibold text-gray-50 mb-2">Custom Fabrication</h3>
+          <p class="text-gray-200/70">We design and manufacture bespoke doors, gates, handrails, and more to fit your unique style and needs.</p>
+        </div>
+        <div class="rounded-lg bg-gray-800/40 p-6 service-card">
+          <h3 class="text-xl font-semibold text-gray-50 mb-2">Professional Installation</h3>
+          <p class="text-gray-200/70">Our experienced team ensures precise and efficient installation for a flawless finish.</p>
+        </div>
+        <div class="rounded-lg bg-gray-800/40 p-6 service-card">
+          <h3 class="text-xl font-semibold text-gray-50 mb-2">Consultation & Design</h3>
+          <p class="text-gray-200/70">We work closely with you to bring your vision to life, offering expert advice and innovative design solutions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="my-6">
+      <div class="text-center">
+        <a id="footerContact" href="#" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-orange-600 text-white font-semibold shadow-lg focus-ring text-2xl cta-button">Get in Touch for Your Next Project</a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mx-auto max-w-7xl px-6 py-12 lg:px-8 text-gray-200/70">
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+        <div>
+          <a href="#home" class="text-2xl font-bold font-[Montserrat] text-yellow-500">KEFCOM <span class="font-mono text-2xl text-gray-50 italic"> Global </span></a>
+          <p class="mt-3 text-sm max-w-xs">Premium interior & exterior fabrication services in Port Harcourt, Nigeria.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-50 mb-4">Quick Links</h3>
+          <div class="space-y-2">
+            <a href="#home" class="block hover:text-yellow-400 transition-colors">Home</a>
+            <a href="#about" class="block hover:text-yellow-400 transition-colors">About Us</a>
+            <a href="#gallery" class="block hover:text-yellow-400 transition-colors">Gallery</a>
+            <a href="#services" class="block hover:text-yellow-400 transition-colors">Services</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-50 mb-4">Connect With Us</h3>
+          <div class="flex flex-col space-y-3">
+            <div class="flex items-center space-x-4">
+              <a href="https://facebook.com/kingsley.okoye.908" target="_blank" rel="noopener noreferrer" class="social-icon bg-blue-600 hover:bg-blue-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+                <span class="text-xs ml-1">Facebook</span>
+              </a>
+              <a href="https://api.whatsapp.com/send/?phone=2347066473858&text=Hello+Kefcom+Global%21+I+saw+your+website+and...&type=phone_number&app_absent=0" target="_blank" id="footerWhatsApp" class="social-icon bg-green-600 hover:bg-green-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.76.982.998-3.675-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.9 6.994c-.004 5.45-4.437 9.88-9.885 9.88m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.333.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.333 11.893-11.893 0-3.18-1.24-6.162-3.495-8.411"/>
+                </svg>
+                <span class="text-xs ml-1">WhatsApp</span>
+              </a>
+            </div>
+            <div class="mt-4 space-y-2">
+              <p class="text-sm">📍 Port Harcourt, Nigeria</p>
+              <p class="text-sm">📞 <a href="tel:+2347066473858" class="hover:text-yellow-400 transition-colors">+234 706 647 3858</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pt-8 border-t border-gray-700/30 md:flex md:items-center md:justify-between">
+        <p class="text-sm">&copy; <span id="year"></span> Kefcom Global. All rights reserved.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Run logic after DOM and deferred scripts load
+    window.addEventListener('load', () => {
+      // Year insert
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Ensure GSAP is loaded
+      if (!window.gsap) {
+        console.warn('GSAP not loaded - animations disabled');
+        return;
+      }
+
+      // Register ScrollTrigger plugin
+      if (gsap.registerPlugin) {
+        gsap.registerPlugin(ScrollTrigger);
+      }
+
+      // ========== MOBILE MENU ==========
+      const mobileToggle = document.getElementById('mobileToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileToggle.addEventListener('click', () => {
+        const expanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+        mobileToggle.setAttribute('aria-expanded', String(!expanded));
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // ========== SOCIAL MEDIA LINKS ==========
+      const phoneNumber = '+2347066473858';
+      const clean = phoneNumber.replace(/[^+\d]/g, '');
+      const waMessageLink = `https://wa.me/${clean.replace('+','')}?text=Hello%20Kefcom%20Global!%20I%20saw%20your%20website%20and...`;
+
+      ['contactBtn','mobileContact','heroContact','footerContact'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('href', waMessageLink);
+      });
+
+      // ========== GALLERY FILTER ==========
+      const filters = Array.from(document.querySelectorAll('.gallery-filter'));
+      const items = Array.from(document.querySelectorAll('.gallery-item'));
+
+      function setActiveFilter(button) {
+        filters.forEach(b => {
+          b.classList.remove('bg-[var(--accent)]','text-white');
+          b.setAttribute('aria-pressed','false');
+        });
+        button.classList.add('bg-[var(--accent)]','text-white');
+        button.setAttribute('aria-pressed','true');
+      }
+
+      filters.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          setActiveFilter(btn);
+          items.forEach(item => {
+            const match = item.dataset.category === filter;
+            if (match) {
+              item.classList.remove('is-hidden');
+              if (window.gsap) {
+                gsap.fromTo(item, {
+                  autoAlpha: 0,
+                  y: 30,
+                  scale: 0.95
+                }, {
+                  duration: 0.6,
+                  autoAlpha: 1,
+                  y: 0,
+                  scale: 1,
+                  ease: "back.out(1.4)"
+                });
+              }
+            } else {
+              if (window.gsap) {
+                gsap.to(item, {
+                  duration: 0.3,
+                  autoAlpha: 0,
+                  y: 10,
+                  scale: 0.95,
+                  onComplete: () => item.classList.add('is-hidden')
+                });
+              } else {
+                item.classList.add('is-hidden');
+              }
+            }
+          });
+        });
+      });
+
+      // Default: show first category (doors)
+      if (filters.length) {
+        setActiveFilter(filters[0]);
+        const defaultFilter = filters[0].dataset.filter;
+        items.forEach(item => {
+          if (item.dataset.category === defaultFilter) {
+            item.classList.remove('is-hidden');
+          } else {
+            item.classList.add('is-hidden');
+          }
+        });
+      }
+
+      // ========== HERO ANIMATIONS ==========
+      if (window.gsap) {
+        // Hero title animation
+        gsap.from('.hero-title', {
+          duration: 1,
+          y: 50,
+          opacity: 0,
+          ease: "power3.out",
+          delay: 0.3
+        });
+
+        // Hero subtitle animation
+        gsap.from('.hero-subtitle', {
+          duration: 0.8,
+          y: 30,
+          opacity: 0,
+          ease: "power3.out",
+          delay: 0.6
+        });
+
+        // Hero buttons animation
+        gsap.from('.hero-buttons', {
+          duration: 0.6,
+          y: 20,
+          opacity: 0,
+          ease: "back.out(1.2)",
+          delay: 0.9
+        });
+
+        // Hero image parallax
+        const heroImg = document.querySelector('.hero-img');
+        if (heroImg) {
+          gsap.to(heroImg, {
+            yPercent: 15,
+            ease: "none",
+            scrollTrigger: {
+              trigger: heroImg,
+              start: "top top",
+              end: "bottom top",
+              scrub: true
+            }
+          });
+        }
+      }
+
+      // ========== MARQUEE ANIMATION ==========
+      const track = document.getElementById('reviewTrack');
+      if (track && window.gsap) {
+        let items = Array.from(track.children).filter(el => el.tagName === 'IMG');
+        
+        if (items.length) {
+          let totalWidth = track.scrollWidth;
+          const viewportWidth = window.innerWidth;
+
+          // Clone items for seamless loop
+          items.forEach(img => {
+            const clone = img.cloneNode(true);
+            track.appendChild(clone);
+          });
+          
+          totalWidth = track.scrollWidth;
+
+          // Apply animation to ALL images
+          gsap.utils.toArray(track.children).forEach((img, i) => {
+            gsap.fromTo(img,
+              { scale: 0.9, opacity: 0.8 },
+              {
+                scale: 1.1,
+                opacity: 1,
+                duration: 2,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut",
+                delay: i * 0.1
+              }
+            );
+          });
+
+          // Horizontal marquee animation
+          gsap.to(track, {
+            x: -totalWidth / 2,
+            duration: totalWidth / 40,
+            ease: "none",
+            repeat: -1,
+            modifiers: {
+              x: gsap.utils.unitize(x => parseFloat(x) % (-(totalWidth / 2)))
+            }
+          });
+
+          // Pause on hover
+          track.addEventListener("mouseenter", () => {
+            gsap.to(track, { timeScale: 0.2, duration: 0.5 });
+          });
+          track.addEventListener("mouseleave", () => {
+            gsap.to(track, { timeScale: 1, duration: 0.5 });
+          });
+        }
+      }
+
+      // ========== COUNTER ANIMATIONS (FIXED) ==========
+      const counters = Array.from(document.querySelectorAll('.counter'));
+      if (counters.length && window.gsap) {
+        // Create ScrollTrigger for each counter
+        counters.forEach(counter => {
+          const target = parseInt(counter.getAttribute('data-target'), 10) || 0;
+          const counterContainer = counter.closest('.counter-item');
+         
+          if (counterContainer) {
+            // Set initial state for animation
+            gsap.set(counterContainer, {
+              opacity: 1,
+              visibility: 'visible'
+            });
+          }
+            
+          // Create a timeline for this counter
+          const counterTL = gsap.timeline({
+            scrollTrigger: {
+              trigger: counterContainer,
+              start: 'top 85%',
+              once: true
+            }
+          });
+
+          // Animate the container in AND start counting at the same time
+          counterTL.from(counterContainer, {
+            duration: 0.8,
+            y: 40,
+            opacity: 0,
+            ease: "back.out(1.2)"
+          }).add(() => {
+            // Start counting immediately when container animation begins
+            const obj = { val: 0 };
+            gsap.to(obj, {
+              val: target,
+              duration: 2.5, // Made slightly longer to match the animation timing
+              ease: "power2.out",
+              onUpdate: function() {
+                counter.textContent = Math.floor(obj.val);
+              }
+            });
+          }, "-=0.3"); // Start counting 0.3 seconds after container animation begins  
+                });
+              }
+  
+
+      // ========== ABOUT SECTION ANIMATIONS ==========
+      if (window.gsap) {
+        // About image animation
+        gsap.from('.about-image', {
+          scrollTrigger: {
+            trigger: '#about',
+            start: 'top 80%',
+            once: true
+          },
+          duration: 1,
+          x: -50,
+          opacity: 0,
+          ease: "power3.out"
+        });
+
+        // About text animation
+        gsap.from('.about-text', {
+          scrollTrigger: {
+            trigger: '#about',
+            start: 'top 70%',
+            once: true
+          },
+          duration: 1,
+          x: 50,
+          opacity: 0,
+          ease: "power3.out",
+          delay: 0.2
+        });
+      }
+
+      // ========== GALLERY SECTION ANIMATIONS ==========
+      if (window.gsap) {
+        // Gallery title animation
+        gsap.from('.gallery-title', {
+          scrollTrigger: {
+            trigger: '#gallery',
+            start: 'top 85%',
+            once: true
+          },
+          duration: 0.8,
+          y: 40,
+          opacity: 0,
+          ease: "back.out(1.2)"
+        });
+
+        // Gallery filter buttons animation
+        gsap.from('.gallery-filter', {
+          scrollTrigger: {
+            trigger: '#gallery',
+            start: 'top 80%',
+            once: true
+          },
+          duration: 0.6,
+          y: 20,
+          opacity: 0,
+          stagger: 0.1,
+          ease: "power3.out"
+        });
+
+        // Gallery items animation
+        gsap.from('.gallery-item', {
+          scrollTrigger: {
+            trigger: '#galleryGrid',
+            start: 'top 85%',
+            once: true
+          },
+          duration: 0.8,
+          y: 50,
+          opacity: 0,
+          stagger: 0.1,
+          ease: "back.out(1.4)"
+        });
+      }
+
+      // ========== WHY CHOOSE US ANIMATIONS ==========
+      if (window.gsap) {
+        gsap.from('.why-title', {
+          scrollTrigger: {
+            trigger: '.why-title',
+            start: 'top 85%',
+            once: true
+          },
+          duration: 1,
+          y: 40,
+          opacity: 0,
+          ease: "back.out(1.4)"
+        });
+
+        gsap.from('.why-content', {
+          scrollTrigger: {
+            trigger: '.why-content',
+            start: 'top 80%',
+            once: true
+          },
+          duration: 1,
+          y: 30,
+          opacity: 0,
+          ease: "power3.out",
+          delay: 0.2
+        });
+
+        gsap.from('.why-list li', {
+          scrollTrigger: {
+            trigger: '.why-list',
+            start: 'top 85%',
+            once: true
+          },
+          duration: 0.6,
+          x: -30,
+          opacity: 0,
+          stagger: 0.2,
+          ease: "back.out(1.2)"
+        });
+      }
+
+      // ========== SERVICES ANIMATIONS ==========
+      if (window.gsap) {
+        gsap.from('.service-card', {
+          scrollTrigger: {
+            trigger: '#services',
+            start: 'top 80%',
+            once: true
+          },
+          duration: 0.8,
+          y: 50,
+          opacity: 0,
+          stagger: 0.2,
+          ease: "back.out(1.4)"
+        });
+
+        // Hover effects for service cards
+        document.querySelectorAll('.service-card').forEach(card => {
+          card.addEventListener('mouseenter', () => {
+            gsap.to(card, {
+              y: -10,
+              scale: 1.03,
+              duration: 0.3,
+              ease: "power2.out"
+            });
+          });
+          card.addEventListener('mouseleave', () => {
+            gsap.to(card, {
+              y: 0,
+              scale: 1,
+              duration: 0.3,
+              ease: "power2.out"
+            });
+          });
+        });
+      }
+
+      // ========== CTA BUTTON ANIMATION ==========
+      if (window.gsap) {
+        gsap.from('.cta-button', {
+          scrollTrigger: {
+            trigger: '.cta-button',
+            start: 'top 90%',
+            once: true
+          },
+          duration: 0.8,
+          scale: 0.8,
+          opacity: 0,
+          ease: "elastic.out(1, 0.5)"
+        });
+      }
+
+      // ========== FOOTER ANIMATIONS ==========
+      if (window.gsap) {
+        gsap.from('footer > div', {
+          scrollTrigger: {
+            trigger: 'footer',
+            start: 'top 90%',
+            once: true
+          },
+          duration: 0.8,
+          y: 30,
+          opacity: 0,
+          stagger: 0.1,
+          ease: "power3.out"
+        });
+      }
+
+      // ========== NAVBAR SCROLL EFFECT ==========
+      const nav = document.querySelector('nav');
+      if (nav && window.gsap) {
+        let lastScrollY = window.scrollY;
+        
+        window.addEventListener('scroll', () => {
+          const currentScrollY = window.scrollY;
+          
+          if (currentScrollY > 100) {
+            gsap.to(nav, {
+              backgroundColor: "rgba(29, 28, 28, 0.95)",
+              backdropFilter: "blur(10px)",
+              duration: 0.3
+            });
+          } else {
+            gsap.to(nav, {
+              backgroundColor: "transparent",
+              backdropFilter: "none",
+              duration: 0.3
+            });
+          }
+          
+          lastScrollY = currentScrollY;
+        });
+      }
+
+      // ========== BUTTON HOVER EFFECTS ==========
+      document.querySelectorAll('a, button').forEach(btn => {
+        if (!btn.classList.contains('social-icon')) {
+          btn.addEventListener('mouseenter', () => {
+            gsap.to(btn, {
+              scale: 1.05,
+              duration: 0.2,
+              ease: "power2.out"
+            });
+          });
+          btn.addEventListener('mouseleave', () => {
+            gsap.to(btn, {
+              scale: 1,
+              duration: 0.2,
+              ease: "power2.out"
+            });
+          });
+        }
+      });
+
+      // Keyboard accessibility
+      function handleFirstTab(e) {
+        if (e.key === 'Tab') document.body.classList.add('user-is-tabbing');
+      }
+      window.addEventListener('keydown', handleFirstTab);
+
+      // Initialize animations
+      gsap.ticker.lagSmoothing(0);
+    });
+  </script>
+</body>
+</html>
